@@ -33,7 +33,7 @@ let dropTimer = 60;
 let pauseStart = 0; // when the pause began
 
 // ----- Music -----
-const MUSIC_FILE = "assets/sounds/monkeystealgameaudio.wav"; 
+const MUSIC_FILE = "../../assets/sounds/monkeystealgameaudio.wav";
 let music;
 let musicLoaded = false;
 let musicWanted = false; // true once the player has pressed Start
