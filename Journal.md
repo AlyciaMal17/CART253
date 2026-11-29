@@ -19,15 +19,15 @@ Here are the prototypes:
 
 **Prototype #1:**
 
-![Gerald the fish](./assets/image/PurpleFishPrototype.jpeg)
+<img src="./assets/image/PurpleFishPrototype.jpeg" alt="Gerald the fish">
 
 **Prototype #2:**
 
-![The Ice Cream Cone](./assets/image/IceCreamPrototype.jpeg)
+<img src="./assets/image/IceCreamPrototype.jpeg" alt="The Ice Cream Cone">
 
 **Prototype #3:**
 
-![Bob The Minion](./assets/image/BobTheMinionPrototype.jpeg)
+<img src="./assets/image/BobTheMinionPrototype.jpeg" alt="Bob The Minion">
 
 ### **_Process Journal_** – Making my 3 Variable Prototypes P5 & GitHub (Week 4- Sept 21):
 
@@ -39,15 +39,15 @@ Here are the variable prototypes:
 
 **Prototype #1:**
 
-![The Sunset](./assets/image/VariablesPrototypeImage1.jpeg)
+<img src="./assets/image/VariablesPrototypeImage1.jpeg" alt="The Sunset">
 
 **Prototype #2:**
 
-![The Beating Heart](./assets/image/VariablesPrototypeImage2.jpeg)
+<img src="./assets/image/VariablesPrototypeImage2.jpeg" alt="The Beating Heart">
 
 **Prototype #3:**
 
-![Bob The Minion](./assets/image/VariablesPrototypeImage3.jpeg)
+<img src="./assets/image/VariablesPrototypeImage3.jpeg" alt="Bob The Minion">
 
 ### **_Process Journal_** – Making my 3 Interactive Conditionals Prototypes P5 & GitHub (Week 5- Sept 28):
 
@@ -59,15 +59,15 @@ Here are the conditionals prototypes:
 
 **Prototype #1:**
 
-![Shy Creature](./assets/image/ConditionaPrototypelsImage1.jpeg)
+<img src="./assets/image/ConditionaPrototypelsImage1.jpeg" alt="Shy Creature">
 
 **Prototype #2:**
 
-![Mr. Mercurial](./assets/image/ConditionaPrototypelsImage2.jpeg)
+<img src="./assets/image/ConditionaPrototypelsImage2.jpeg" alt="Mr. Mercurial">
 
 **Prototype #3:**
 
-![Sleepy Eyes](./assets/image/ConditionaPrototypelsImage3.jpeg)
+<img src="./assets/image/ConditionaPrototypelsImage3.jpeg" alt="Sleepy Eyes">
 
 ### **_Process Journal_** – 3 Events Prototypes P5 & GitHub (Week 6 - Oct 5th):
 
@@ -80,15 +80,15 @@ Here are the events prototypes:
 
 **Prototype #1:**
 
-![The Light Bulb](./assets/image/EventsPrototypeImage1.jpeg)
+<img src="./assets/image/EventsPrototypeImage1.jpeg" alt="The Light Bulb">
 
 **Prototype #2:**
 
-![Stop Light](./assets/image/EventsPrototypeImage2.jpeg)
+<img src="./assets/image/EventsPrototypeImage2.jpeg" alt="Stop Light">
 
 **Prototype #3:**
 
-![The Barking Doorbell](./assets/image/EventsPrototypeImage3.jpeg)
+<img src="./assets/image/EventsPrototypeImage3.jpeg" alt="The Barking Doorbell">
 
 ### **_Process Journal_** – 3 Function Prototypes P5 & GitHub (Week 7 - Oct 19th):
 
@@ -101,15 +101,15 @@ Here are the function prototypes:
 
 **Functions Prototype #1: Balloon Stand**
 
-![Balloon Stand](./assets/image/Balloon%20Stand.jpeg)
+<img src="./assets/image/Balloon%20Stand.jpeg" alt="Balloon Stand">
 
 **Functions Prototype #2: Buzzing Flies**
 
-![Buzzing Flies](./assets/image/Buzzing%20Flies.jpeg)
+<img src="./assets/image/Buzzing%20Flies.jpeg" alt="Buzzing Flies">
 
 **Functions Prototype #3: Fish Tank**
 
-![Fish Tank](./assets/image/Fish%20Tank.jpeg)
+<img src="./assets/image/Fish%20Tank.jpeg" alt="Fish Tank">
 
 ### **_Process Journal_** – 3 Arrays Prototypes P5 & GitHub (Week 8 - Oct 26th):
 
@@ -125,15 +125,15 @@ Here are the arrays prototypes:
 
 **Arrays Prototype #1: Night Sky**
 
-![Night Sky](./assets/image/ArraysPrototype1-Night%20Sky.jpeg)
+<img src="./assets/image/ArraysPrototype1-Night%20Sky.jpeg" alt="Night Sky">
 
 **Arrays Prototype #2: Candy Catcher**
 
-![Candy Catcher](./assets/image/ArraysPrototype2-Candy%20Catcher.jpeg)
+<img src="./assets/image/ArraysPrototype2-Candy%20Catcher.jpeg" alt="Candy Catcher">
 
 **Arrays Prototype #3: Annoyed Ghost**
 
-![Annoyed Ghost](./assets/image/ArraysPrototype3-Annoyed%20Ghost.jpeg)
+<img src="./assets/image/ArraysPrototype3-Annoyed%20Ghost.jpeg" alt="Annoyed Ghost">
 
 ### **_Process Journal_** – Final Prototype Project P5 & GitHub (Week of Nov 16th-24th):
 
