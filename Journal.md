@@ -141,7 +141,7 @@ Here are the arrays prototypes:
 
 <p>For my final project I'm not really sure what I want to do. I think I want to make my game very fun and interactive. I also miss the summer very much so I think that’ll be a big use of inspiration for me. Ive been watching a few of my childhood favorites like h2o Just Add Water, rio, Aquamarine to get my ideas flowing but I think the disney film rio reminded me of a game I used to play as a kid temple run. I'm not certain on how I'll make the game work but I want it to be adrenaline rushing and involve a character running from something.</p>
 
-### Journal entry 2: Nov 15 2025
+### Journal entry 2: Nov 15 2026
 
 <p> ### Prototype Final - Monkey Steal Monkey Move; Catch that thief! 
 For my final project, I decided to create **Monkey Steal Monkey Move**, an endless runner game inspired by *Temple Run* and the movie *Rio*. I really liked the idea of a fast-paced game where the player has to react quickly, avoid obstacles, and collect objects along the way. The monkey stealing the jewelry in *Rio* also gave me the idea for the storyline. In my game, a tourist is enjoying their vacation when a mischievous monkey steals their backpack full of jewelry, forcing them to chase after him through the jungle. </p>
@@ -152,4 +152,12 @@ For my final project, I decided to create **Monkey Steal Monkey Move**, an endle
 
 <p> I wanted the music and sound effects to help make the chase feel more exciting, with an adventurous jungle atmosphere that matches the gameplay. Overall, I chose this idea because I wanted to challenge myself to make something more interactive than my previous projects. I got to experiment with arrays, objects, functions, animation, movement, and keyboard interactions while creating a game that has its own story, characters, and visual identity.</p>
 
-### Journal entry 2: Nov 25 2025
+### Journal entry 3: Nov 26 2026
+
+<p>At this point, I have a better idea of how I want my final project to look and feel. Now that the main gameplay and storyline are coming together, I want to focus more on adding details that will make the game feel complete and improve the overall experience for the player. One of the things I still want to add is music because I think it will make the chase feel more exciting and help create the adventurous jungle atmosphere I originally imagined.  I also want to work on creating a proper home screen before the game starts. I think this would make the game feel more like an actual video game instead of having the player immediately jump into the gameplay.</p>
+
+<p>I would also like to add a back button and a pause button so players have more control over the game. For example, they could pause whenever they need to or go back if they want to restart or navigate through the different screens.</p>
+ 
+<p>Another thing I want to do is add images and visual references directly into my journal. I want to include pictures from the movie Rio, Temple Run, and screenshots of my own game to show where my inspiration came from and how my original idea developed into the final project. I think comparing them would be interesting because it would show how I took inspiration from different things and incorporated my own ideas into the game.</p>
+
+<p>Overall, I feel like I'm moving from just building the main idea to focusing on the smaller details that will make the game more enjoyable and polished. I still have a few things I want to improve, but I'm excited to see how everything comes together.</p>
