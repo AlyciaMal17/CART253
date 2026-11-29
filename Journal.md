@@ -161,3 +161,10 @@ For my final project, I decided to create **Monkey Steal Monkey Move**, an endle
 <p>Another thing I want to do is add images and visual references directly into my journal. I want to include pictures from the movie Rio, Temple Run, and screenshots of my own game to show where my inspiration came from and how my original idea developed into the final project. I think comparing them would be interesting because it would show how I took inspiration from different things and incorporated my own ideas into the game.</p>
 
 <p>Overall, I feel like I'm moving from just building the main idea to focusing on the smaller details that will make the game more enjoyable and polished. I still have a few things I want to improve, but I'm excited to see how everything comes together.</p>
+
+<p> Here is my video presentation of my game for class:
+<video controls width="640">
+  <source src="./Final%20Prototype/Final%20Prototype%201/assets/presentationvid/Monkey%20Steal%20Monkey%20Move%3B%20Catch%20that%20theif%21%20Presentation%20copy.mp4" type="video/mp4">
+  Your browser does not support embedded videos. <a href="./Final%20Prototype/Final%20Prototype%201/assets/presentationvid/Monkey%20Steal%20Monkey%20Move%3B%20Catch%20that%20theif%21%20Presentation%20copy.mp4">Open the presentation video</a>.
+</video>
+</p>
