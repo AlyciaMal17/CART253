@@ -1358,8 +1358,8 @@ function drawHomeScreen() {
   rect(0, 0, width, height);
 
   textAlign(CENTER, CENTER);
-  textSize(56);
-  shadowText("Monkey Steal Monkey Move!", width / 2, 120);
+  textSize(44);
+  shadowText("Monkey Steal Monkey Move!", width / 2, 130);
   textSize(18);
   shadowText("A monkey stole your backpack full of jewelry!", width / 2, 195);
   shadowText("Chase him down and get it back.", width / 2, 222);
