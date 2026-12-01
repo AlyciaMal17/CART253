@@ -163,6 +163,7 @@ For my final project, I decided to create **Monkey Steal Monkey Move**, an endle
 <p>Overall, I feel like I'm moving from just building the main idea to focusing on the smaller details that will make the game more enjoyable and polished. I still have a few things I want to improve, but I'm excited to see how everything comes together.</p>
 
 <p> Here is my video presentation of my game for class:
+https://canva.link/fx2zundjkeci206
 <video controls width="640">
   <source src="./Final%20Prototype/Final%20Prototype%201/assets/presentationvid/Monkey%20Steal%20Monkey%20Move%3B%20Catch%20that%20theif%21%20Presentation%20copy.mp4" type="video/mp4">
   Your browser does not support embedded videos. <a href="./Final%20Prototype/Final%20Prototype%201/assets/presentationvid/Monkey%20Steal%20Monkey%20Move%3B%20Catch%20that%20theif%21%20Presentation%20copy.mp4">Open the presentation video</a>.
