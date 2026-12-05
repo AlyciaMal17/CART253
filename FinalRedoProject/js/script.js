@@ -10,23 +10,20 @@ let jungle;
 let bananaLanes = [];
 let monkeyLane = 1;
 let monkeyY = 500;
-let bananas = [];
-let nextBananaAt = 0;
-let diamonds = [];
-let nextDiamondAt = 0;
-const minBananaDelay = 2500;
-const maxBananaDelay = 4000;
-const maxBananasAtOnce = 2;
-const minDiamondDelay = 3500;
-const maxDiamondDelay = 5500;
+let fallingItems = [];
+let nextWaveAt = 0;
+let waveNumber = 0;
+const initialWaveDelay = 3000;
+const minimumWaveDelay = 1000;
+const waveDelayReduction = 120;
+const maximumItemSpeed = 7;
 
 async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
 bananaLanes = [width / 6, width / 2, 5 * width / 6];
 jungle = await loadImage("assets/images/ImageBackground.jpg");
-nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
-nextDiamondAt = millis() + random(1000, 2500);
+nextWaveAt = millis() + 1500;
 }
 
 /**
@@ -35,42 +32,22 @@ nextDiamondAt = millis() + random(1000, 2500);
 function draw() {
   image(jungle, 0, 0, width, height);
 
-  if (millis() >= nextBananaAt) {
-    if (bananas.length < maxBananasAtOnce) {
-      bananas.push({
-        x: random(bananaLanes),
-        y: -20,
-        speed: random(2, 4),
-        size: random(0.8, 1.2)
-      });
-    }
-    nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
+  if (fallingItems.length === 0 && millis() >= nextWaveAt) {
+    spawnWave();
   }
 
-  if (millis() >= nextDiamondAt) {
-    const availableLanes = bananaLanes.filter(
-      lane => !bananas.some(banana => banana.x === lane)
+  for (const item of fallingItems) {
+    item.y += item.speed;
+    drawFallingItem(item);
+  }
+  const remainingItems = fallingItems.filter(item => item.y < height + 40);
+  if (fallingItems.length > 0 && remainingItems.length === 0) {
+    nextWaveAt = millis() + Math.max(
+      minimumWaveDelay,
+      initialWaveDelay - waveNumber * waveDelayReduction
     );
-    diamonds.push({
-      x: random(availableLanes.length ? availableLanes : bananaLanes),
-      y: -30,
-      speed: random(2, 4),
-      size: random(0.8, 1.2)
-    });
-    nextDiamondAt = millis() + random(minDiamondDelay, maxDiamondDelay);
   }
-
-  for (const banana of bananas) {
-    banana.y += banana.speed;
-    drawBanana(banana);
-  }
-  bananas = bananas.filter(banana => banana.y < height + 30);
-
-  for (const diamond of diamonds) {
-    diamond.y += diamond.speed;
-    drawDiamond(diamond);
-  }
-  diamonds = diamonds.filter(diamond => diamond.y < height + 40);
+  fallingItems = remainingItems;
 
   push();
   translate(bananaLanes[monkeyLane], monkeyY);
@@ -216,6 +193,37 @@ if (key === RIGHT_ARROW) {
 return false;
 }
 
+function spawnWave() {
+  const lanes = [...bananaLanes];
+  for (let index = lanes.length - 1; index > 0; index--) {
+    const swapIndex = floor(random(index + 1));
+    [lanes[index], lanes[swapIndex]] = [lanes[swapIndex], lanes[index]];
+  }
+
+  const types = ["banana", "diamond", "necklace"];
+  const slowItemIndex = floor(random(types.length));
+  const speed = Math.min(2.5 + waveNumber * 0.3, maximumItemSpeed);
+
+  fallingItems = types.map((type, index) => ({
+    type,
+    x: lanes[index],
+    y: -30,
+    speed: index === slowItemIndex ? speed * 0.8 : speed,
+    size: random(0.8, 1.2)
+  }));
+  waveNumber += 1;
+}
+
+function drawFallingItem(item) {
+  if (item.type === "banana") {
+    drawBanana(item);
+  } else if (item.type === "diamond") {
+    drawDiamond(item);
+  } else {
+    drawNecklace(item);
+  }
+}
+
 function drawBanana(banana) {
   push();
   translate(banana.x, banana.y);
@@ -251,6 +259,24 @@ function drawDiamond(diamond) {
   strokeWeight(2);
   fill(170, 230, 255);
   triangle(-12, -24, 12, -24, 0, -8);
+  pop();
+}
+
+function drawNecklace(necklace) {
+  push();
+  translate(necklace.x, necklace.y);
+  scale(necklace.size);
+  noFill();
+  stroke(255, 215, 0);
+  strokeWeight(6);
+  arc(0, -14, 60, 60, PI * 0.1, PI * 0.9);
+
+  noStroke();
+  fill(220, 40, 80);
+  ellipse(0, 22, 18, 24);
+
+  fill(255, 150, 180);
+  ellipse(0, 22, 8, 12);
   pop();
 }
 
