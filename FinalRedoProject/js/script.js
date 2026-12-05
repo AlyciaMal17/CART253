@@ -22,6 +22,17 @@ const minimumWaveDelay = 1000;
 const waveDelayReduction = 120;
 const maximumItemSpeed = 7;
 
+// Current score (number of bananas collected)
+let score = 0;
+
+// How long is the game (in milliseconds)
+let gameTime = 60 * 1000; // 60 seconds
+// When the game started, used to show the countdown
+let gameStartTime;
+// Is the game over yet?
+let gameOver = false;
+
+
 async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
@@ -29,8 +40,26 @@ bananaLanes = [width / 6, width / 2, 5 * width / 6];
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextWaveAt = millis() + 1500;
 randomizeSpeech();
+
+
+ // Start the timer for the game to be over
+  gameStartTime = millis();
+  startGameOverTimer();
 }
 
+/**
+ * Starts a timer that will end the game
+ */
+function startGameOverTimer() {
+  setTimeout(endGame, gameTime);
+}
+
+/**
+ * Ends the game
+ */
+function endGame() {
+  gameOver = true;
+}
 
 
 /**
@@ -203,6 +232,49 @@ strokeWeight(2);
 fill(255);
 text("Feed the monkey! Don't let him eat the jewelry!", width / 2, 8);
 pop();
+
+// Always display the score and the timer
+  drawScore();
+
+  // If the game is over, show the game over message
+  if (gameOver) {
+    drawGameOver();
+  }
+}
+
+function drawScore() {
+  const secondsRemaining = Math.ceil(
+    Math.max(0, gameTime - (millis() - gameStartTime)) / 1000
+  );
+
+  push();
+  noStroke();
+  fill(0, 0, 0, 170);
+  rect(10, 50, 110, 46, 5);
+  textAlign(LEFT, TOP);
+  textSize(14);
+  stroke(0);
+  strokeWeight(2);
+  fill(255);
+  text(`Score: ${score}`, 18, 54);
+  text(`Time: ${secondsRemaining}`, 18, 74);
+  pop();
+}
+
+function drawGameOver() {
+  push();
+  noStroke();
+  fill(0, 0, 0, 180);
+  rect(0, 0, width, height);
+  textAlign(CENTER, CENTER);
+  textSize(30);
+  stroke(0);
+  strokeWeight(3);
+  fill(255);
+  text("Time's up!", width / 2, height / 2 - 18);
+  textSize(18);
+  text(`Final score: ${score}`, width / 2, height / 2 + 20);
+  pop();
 }
 
 function keyPressed() {
