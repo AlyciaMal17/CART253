@@ -71,6 +71,10 @@ function endGame() {
  * Draws the background and needed shape for the project example 2
  */
 function draw() {
+  if (!jungle) {
+    return;
+  }
+
   image(jungle, 0, 0, width, height);
 
   if (fallingItems.length === 0 && millis() >= nextWaveAt) {
