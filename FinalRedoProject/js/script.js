@@ -40,7 +40,7 @@ async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
 bananaLanes = [width / 6, width / 2, 5 * width / 6];
-jungleSound = new Audio("assets/sounds/JungleSound2.1.wav");
+jungleSound = new Audio("assets/sounds/JungleSound2.1_web.wav");
 jungleSound.loop = false;
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextWaveAt = millis() + 1500;
@@ -300,15 +300,25 @@ if (key === RIGHT_ARROW) {
   return;
 }
 
-if (!jungleSoundStarted) {
+startJungleSound();
+
+return false;
+}
+
+function mousePressed() {
+  startJungleSound();
+}
+
+function startJungleSound() {
+  if (jungleSoundStarted) {
+    return;
+  }
+
   jungleSoundStarted = true;
   jungleSound.play().catch(error => {
     jungleSoundStarted = false;
     console.error("Could not play jungle sound:", error);
   });
-}
-
-return false;
 }
 
 function randomizeSpeech() {
