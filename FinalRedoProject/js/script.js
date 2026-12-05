@@ -150,8 +150,26 @@ rect(190, 380, 260, 200);
 // lighter blue
 fill(80, 130, 220); 
 rect(220, 410, 200, 110);
-  pop();
 
+// Backpack straps and carry handle
+strokeCap(ROUND);
+
+stroke(0);
+strokeWeight(5);
+fill(150, 0, 30);
+rect(190, 410, 30, 100, 12);
+rect(420, 410, 30, 100, 12);
+
+noFill();
+stroke(0);
+strokeWeight(16);
+arc(320, 380, 100, 70, PI, TWO_PI);
+
+stroke(150, 0, 30);
+strokeWeight(9);
+arc(320, 380, 100, 70, PI, TWO_PI);
+
+pop();
   
   
 }
