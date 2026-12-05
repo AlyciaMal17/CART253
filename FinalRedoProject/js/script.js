@@ -14,19 +14,20 @@ let monkeyLane = 1;
 let monkeyY = 500;
 let fallingItems = [];
 let nextWaveAt = 0;
-let waveNumber = 0;
 const monkeySpeech = ["Yummy!", "Ouu!", "BANANA!", "MINE"];
 let currentSpeech;
 const initialWaveDelay = 3000;
-const minimumWaveDelay = 1000;
-const waveDelayReduction = 120;
-const maximumItemSpeed = 7;
+const fasterWaveDelay = 600;
+const fastestWaveDelay = 300;
+const maximumItemSpeed = 14;
+const firstDifficultyIncrease = 30 * 1000;
+const secondDifficultyIncrease = 60 * 1000;
 
 // Current score (number of bananas collected)
 let score = 0;
 
 // How long is the game (in milliseconds)
-let gameTime = 60 * 1000; // 60 seconds
+let gameTime = 90 * 1000; // 90 seconds
 // When the game started, used to show the countdown
 let gameStartTime;
 // Is the game over yet?
@@ -74,14 +75,17 @@ function draw() {
 
   for (const item of fallingItems) {
     item.y += item.speed;
+    if (caughtByMonkey(item)) {
+      item.caught = true;
+      continue;
+    }
     drawFallingItem(item);
   }
-  const remainingItems = fallingItems.filter(item => item.y < height + 40);
+  const remainingItems = fallingItems.filter(
+    item => !item.caught && item.y < height + 40
+  );
   if (fallingItems.length > 0 && remainingItems.length === 0) {
-    nextWaveAt = millis() + Math.max(
-      minimumWaveDelay,
-      initialWaveDelay - waveNumber * waveDelayReduction
-    );
+    nextWaveAt = millis() + getWaveDelay();
   }
   fallingItems = remainingItems;
 
@@ -309,7 +313,7 @@ function spawnWave() {
 
   const types = ["banana", "diamond", "necklace"];
   const slowItemIndex = floor(random(types.length));
-  const speed = Math.min(2.5 + waveNumber * 0.3, maximumItemSpeed);
+  const speed = getItemSpeed();
 
   fallingItems = types.map((type, index) => ({
     type,
@@ -318,7 +322,50 @@ function spawnWave() {
     speed: index === slowItemIndex ? speed * 0.8 : speed,
     size: random(0.8, 1.2)
   }));
-  waveNumber += 1;
+}
+
+function getWaveDelay() {
+  const elapsedTime = millis() - gameStartTime;
+
+  if (elapsedTime < firstDifficultyIncrease) {
+    return initialWaveDelay;
+  }
+
+  if (elapsedTime < secondDifficultyIncrease) {
+    const progress = (elapsedTime - firstDifficultyIncrease)
+      / (secondDifficultyIncrease - firstDifficultyIncrease);
+    return lerp(initialWaveDelay, fasterWaveDelay, progress);
+  }
+
+  const progress = constrain(
+    (elapsedTime - secondDifficultyIncrease)
+      / (gameTime - secondDifficultyIncrease),
+    0,
+    1
+  );
+  return lerp(fasterWaveDelay, fastestWaveDelay, progress);
+}
+
+function getItemSpeed() {
+  const elapsedTime = millis() - gameStartTime;
+
+  if (elapsedTime < firstDifficultyIncrease) {
+    return 2.5;
+  }
+
+  if (elapsedTime < secondDifficultyIncrease) {
+    const progress = (elapsedTime - firstDifficultyIncrease)
+      / (secondDifficultyIncrease - firstDifficultyIncrease);
+    return lerp(2.5, 6, progress);
+  }
+
+  const progress = constrain(
+    (elapsedTime - secondDifficultyIncrease)
+      / (gameTime - secondDifficultyIncrease),
+    0,
+    1
+  );
+  return lerp(6, maximumItemSpeed, progress);
 }
 
 function drawFallingItem(item) {
@@ -329,6 +376,27 @@ function drawFallingItem(item) {
   } else {
     drawNecklace(item);
   }
+}
+
+function caughtByMonkey(item) {
+  const monkeyX = bananaLanes[monkeyLane];
+  const mouthY = monkeyY - 96;
+  const horizontalOverlap = Math.abs(item.x - monkeyX) < 35;
+  const verticalTolerance = item.type === "necklace" ? 40 : 30;
+  const verticalOverlap = Math.abs(item.y - mouthY) < verticalTolerance;
+
+  if (!horizontalOverlap || !verticalOverlap) {
+    return false;
+  }
+
+  if (item.type === "banana") {
+    score += 10;
+    randomizeSpeech();
+  } else {
+    score -= 5;
+    currentSpeech = "Yuck!";
+  }
+  return true;
 }
 
 function drawBanana(banana) {
