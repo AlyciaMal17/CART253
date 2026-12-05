@@ -7,7 +7,8 @@
 "use strict";
 
 let jungle;
-let monkeyX = 320;
+let bananaLanes = [];
+let monkeyLane = 1;
 let monkeyY = 500;
 let bananas = [];
 let nextBananaAt = 0;
@@ -17,6 +18,7 @@ const maxBananaDelay = 1500;
 async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
+bananaLanes = [width / 6, width / 2, 5 * width / 6];
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
 }
@@ -29,7 +31,7 @@ function draw() {
 
   if (millis() >= nextBananaAt) {
     bananas.push({
-      x: random(30, width - 30),
+      x: random(bananaLanes),
       y: -20,
       speed: random(2, 4),
       size: random(0.8, 1.2)
@@ -44,7 +46,7 @@ function draw() {
   bananas = bananas.filter(banana => banana.y < height + 30);
 
   push();
-  translate(monkeyX, monkeyY);
+  translate(bananaLanes[monkeyLane], monkeyY);
   scale(0.45);
   translate(-320, -580);
 
@@ -153,9 +155,9 @@ function keyPressed() {
 const step = 20;
 
 if (key === RIGHT_ARROW) {
-  monkeyX = constrain(monkeyX + step, 89, width - 89);
+  monkeyLane = constrain(monkeyLane + 1, 0, bananaLanes.length - 1);
 } else if (key === LEFT_ARROW) {
-  monkeyX = constrain(monkeyX - step, 89, width - 89);
+  monkeyLane = constrain(monkeyLane - 1, 0, bananaLanes.length - 1);
 } else if (key === UP_ARROW) {
   monkeyY = constrain(monkeyY - step, 230, height);
 } else if (key === DOWN_ARROW) {
