@@ -13,6 +13,8 @@ let monkeyY = 500;
 let fallingItems = [];
 let nextWaveAt = 0;
 let waveNumber = 0;
+const monkeySpeech = ["Yummy!", "Ouu!", "BANANA!", "MINE"];
+let currentSpeech;
 const initialWaveDelay = 3000;
 const minimumWaveDelay = 1000;
 const waveDelayReduction = 120;
@@ -24,6 +26,7 @@ createCanvas(640, 540);
 bananaLanes = [width / 6, width / 2, 5 * width / 6];
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextWaveAt = millis() + 1500;
+randomizeSpeech();
 }
 
 /**
@@ -171,8 +174,19 @@ strokeWeight(9);
 arc(320, 380, 100, 70, PI, TWO_PI);
 
 pop();
-  
-  
+
+const labelX = monkeyLane === 2
+  ? bananaLanes[monkeyLane] - 64
+  : bananaLanes[monkeyLane] + 64;
+
+push();
+textSize(14);
+textAlign(monkeyLane === 2 ? RIGHT : LEFT, CENTER);
+stroke(0);
+strokeWeight(2);
+fill(255);
+text(currentSpeech, labelX, monkeyY - 78);
+pop();
 }
 
 function keyPressed() {
@@ -191,6 +205,11 @@ if (key === RIGHT_ARROW) {
 }
 
 return false;
+}
+
+function randomizeSpeech() {
+  const choices = monkeySpeech.filter(message => message !== currentSpeech);
+  currentSpeech = random(choices);
 }
 
 function spawnWave() {
