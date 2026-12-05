@@ -9,6 +9,8 @@
 "use strict";
 
 let jungle;
+let jungleSound;
+let jungleSoundStarted = false;
 let bananaLanes = [];
 let monkeyLane = 1;
 let monkeyY = 500;
@@ -38,6 +40,8 @@ async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
 bananaLanes = [width / 6, width / 2, 5 * width / 6];
+jungleSound = new Audio("assets/sounds/JungleSound2.1.wav");
+jungleSound.loop = false;
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextWaveAt = millis() + 1500;
 randomizeSpeech();
@@ -294,6 +298,14 @@ if (key === RIGHT_ARROW) {
   monkeyY = constrain(monkeyY + step, 230, height);
 } else {
   return;
+}
+
+if (!jungleSoundStarted) {
+  jungleSoundStarted = true;
+  jungleSound.play().catch(error => {
+    jungleSoundStarted = false;
+    console.error("Could not play jungle sound:", error);
+  });
 }
 
 return false;
