@@ -11,6 +11,8 @@
 */
 
 let jungle;
+let monkeyX = 320;
+let monkeyY = 500;
 
 async function setup() {
 // Create a canvas to draw on
@@ -25,7 +27,7 @@ function draw() {
   image(jungle, 0, 0, width, height);
 
   push();
-  translate(width / 2, 500);
+  translate(monkeyX, monkeyY);
   scale(0.45);
   translate(-320, -580);
 
@@ -128,4 +130,22 @@ fill(80, 130, 220);
 rect(220, 410, 200, 110);
 
   pop();
+}
+
+function keyPressed() {
+const step = 20;
+
+if (key === RIGHT_ARROW) {
+  monkeyX = constrain(monkeyX + step, 89, width - 89);
+} else if (key === LEFT_ARROW) {
+  monkeyX = constrain(monkeyX - step, 89, width - 89);
+} else if (key === UP_ARROW) {
+  monkeyY = constrain(monkeyY - step, 230, height);
+} else if (key === DOWN_ARROW) {
+  monkeyY = constrain(monkeyY + step, 230, height);
+} else {
+  return;
+}
+
+return false;
 }
