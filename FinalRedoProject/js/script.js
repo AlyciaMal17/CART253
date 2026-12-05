@@ -4,6 +4,8 @@
  * 
  */
 
+
+
 "use strict";
 
 let jungle;
@@ -28,6 +30,8 @@ jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextWaveAt = millis() + 1500;
 randomizeSpeech();
 }
+
+
 
 /**
  * Draws the background and needed shape for the project example 2
@@ -187,6 +191,18 @@ strokeWeight(2);
 fill(255);
 text(currentSpeech, labelX, monkeyY - 78);
 pop();
+
+push();
+noStroke();
+fill(0, 0, 0, 150);
+rect(0, 0, width, 40);
+textSize(20);
+textAlign(CENTER, TOP);
+stroke(0);
+strokeWeight(2);
+fill(255);
+text("Feed the monkey! Don't let him eat the jewelry!", width / 2, 8);
+pop();
 }
 
 function keyPressed() {
@@ -297,5 +313,6 @@ function drawNecklace(necklace) {
   fill(255, 150, 180);
   ellipse(0, 22, 8, 12);
   pop();
+
 }
 
