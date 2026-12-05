@@ -12,8 +12,9 @@ let monkeyLane = 1;
 let monkeyY = 500;
 let bananas = [];
 let nextBananaAt = 0;
-const minBananaDelay = 500;
-const maxBananaDelay = 1500;
+const minBananaDelay = 2500;
+const maxBananaDelay = 4000;
+const maxBananasAtOnce = 2;
 
 async function setup() {
 // Create a canvas to draw on
@@ -30,12 +31,14 @@ function draw() {
   image(jungle, 0, 0, width, height);
 
   if (millis() >= nextBananaAt) {
-    bananas.push({
-      x: random(bananaLanes),
-      y: -20,
-      speed: random(2, 4),
-      size: random(0.8, 1.2)
-    });
+    if (bananas.length < maxBananasAtOnce) {
+      bananas.push({
+        x: random(bananaLanes),
+        y: -20,
+        speed: random(2, 4),
+        size: random(0.8, 1.2)
+      });
+    }
     nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
   }
 
@@ -47,7 +50,7 @@ function draw() {
 
   push();
   translate(bananaLanes[monkeyLane], monkeyY);
-  scale(0.45);
+  scale(0.3);
   translate(-320, -580);
 
 //Character Design - Monkey;
@@ -147,8 +150,10 @@ rect(190, 380, 260, 200);
 // lighter blue
 fill(80, 130, 220); 
 rect(220, 410, 200, 110);
-
   pop();
+
+  
+  
 }
 
 function keyPressed() {
