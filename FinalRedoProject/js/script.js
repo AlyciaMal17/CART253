@@ -12,9 +12,13 @@ let monkeyLane = 1;
 let monkeyY = 500;
 let bananas = [];
 let nextBananaAt = 0;
+let diamonds = [];
+let nextDiamondAt = 0;
 const minBananaDelay = 2500;
 const maxBananaDelay = 4000;
 const maxBananasAtOnce = 2;
+const minDiamondDelay = 3500;
+const maxDiamondDelay = 5500;
 
 async function setup() {
 // Create a canvas to draw on
@@ -22,6 +26,7 @@ createCanvas(640, 540);
 bananaLanes = [width / 6, width / 2, 5 * width / 6];
 jungle = await loadImage("assets/images/ImageBackground.jpg");
 nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
+nextDiamondAt = millis() + random(1000, 2500);
 }
 
 /**
@@ -42,11 +47,30 @@ function draw() {
     nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
   }
 
+  if (millis() >= nextDiamondAt) {
+    const availableLanes = bananaLanes.filter(
+      lane => !bananas.some(banana => banana.x === lane)
+    );
+    diamonds.push({
+      x: random(availableLanes.length ? availableLanes : bananaLanes),
+      y: -30,
+      speed: random(2, 4),
+      size: random(0.8, 1.2)
+    });
+    nextDiamondAt = millis() + random(minDiamondDelay, maxDiamondDelay);
+  }
+
   for (const banana of bananas) {
     banana.y += banana.speed;
     drawBanana(banana);
   }
   bananas = bananas.filter(banana => banana.y < height + 30);
+
+  for (const diamond of diamonds) {
+    diamond.y += diamond.speed;
+    drawDiamond(diamond);
+  }
+  diamonds = diamonds.filter(diamond => diamond.y < height + 40);
 
   push();
   translate(bananaLanes[monkeyLane], monkeyY);
@@ -211,6 +235,22 @@ function drawBanana(banana) {
   strokeWeight(5);
   point(-23, 6);
   line(23, 6, 26, 0);
+  pop();
+}
+
+function drawDiamond(diamond) {
+  push();
+  translate(diamond.x, diamond.y);
+  scale(diamond.size);
+  noFill();
+  stroke(255, 215, 0);
+  strokeWeight(6);
+  ellipse(0, 4, 42, 42);
+
+  stroke(40, 100, 160);
+  strokeWeight(2);
+  fill(170, 230, 255);
+  triangle(-12, -24, 12, -24, 0, -8);
   pop();
 }
 
