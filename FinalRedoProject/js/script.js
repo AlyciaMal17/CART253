@@ -9,18 +9,119 @@
 /**
  * Creating the canvas and setting up the environment for the project.
 */
-function setup() {
+
+let jungle;
+
+async function setup() {
 // Create a canvas to draw on
-createCanvas(840, 740);
+createCanvas(640, 540);
+jungle = await loadImage("assets/images/ImageBackground.jpg");
 }
 
 /**
  * Draws the background and needed shape for the project example 2
  */
 function draw() {
-// Set the background color to green
-background(175, 225, 175);
-![Jungle background](assets/image/ImageBackground.jpg)
+  image(jungle, 0, 0, width, height);
+
+
+//Character Design - Monkey;
+//Create a brown oval for the body of the character
+fill(150, 75, 0);
+ellipse(320, 320, 300, 500);
+
+// Ears - farther outward and lower
+  fill(150, 75, 0);
+  stroke(0);
+  strokeWeight(7);
+  circle(175, 210, 105);
+  circle(465, 210, 105);
+
+// Inner ears
+  fill(193, 154, 107);
+  stroke(0);
+  strokeWeight(4);
+  circle(175, 210, 55);
+  circle(465, 210, 55);
+
+// Monkey's body and head with black outline
+  fill(150, 75, 0);
+  stroke(0);
+  strokeWeight(7);
+  ellipse(320, 320, 300, 500);
+
+// Smile - a curved arc for the mouth
+noFill();
+stroke(0);
+strokeWeight(5);
+// smile curve
+arc(320, 250, 100, 60, 0, PI); 
+
+  // eye circle 1
+fill (0, 0, 0)
+circle (365, 150, 50)
+
+// eye circle 2
+fill (0, 0, 0)
+circle (265,150, 50)
+
+// eye circle 1
+fill (255, 255, 255)
+circle (280, 140, 20)
+
+// eye circle 2
+fill (255, 255, 255)
+circle (380,140, 20)
+
+
+// Monkey's muzzle
+  fill(220, 185, 145);
+  stroke(0);
+  strokeWeight(4);
+  ellipse(320, 250, 145, 75);
+
+// Nose
+  fill(0);
+  noStroke();
+  ellipse(320, 235, 45, 25);
+
+// Mouth
+  noFill();
+  stroke(0);
+  strokeWeight(5);
+  arc(320, 260, 75, 45, 0, PI);
+
+// Overalls
+  fill(210, 4, 45);
+  stroke(0);
+  strokeWeight(7);
+  rect(190, 380, 260, 200);
+
+// Inner overalls
+  fill(80, 130, 220);
+  stroke(0);
+  strokeWeight(5);
+  rect(220, 410, 200, 110);
+
+//The backpack
+// Create a blue rectangle for the overalls of the character;
+// Outer rectangle - darker blue, bigger, overlapping the minion's body
+noStroke();
+// cherry red 
+fill(210, 4, 45); 
+rect(190, 380, 260, 200);
+  
+// Create a blue rectangle for the overalls of the character
+// Outer rectangle - darker blue, bigger, overlapping the minion's body
+noStroke();
+// dark navy blue
+fill(210, 4, 45); 
+rect(190, 380, 260, 200);
+
+// Inner rectangle - lighter blue, smaller, centered on top of the darker one
+// lighter blue
+fill(80, 130, 220); 
+rect(220, 410, 200, 110);
 
 
 }
