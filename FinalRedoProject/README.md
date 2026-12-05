@@ -2,7 +2,7 @@
 
 Alycia Malonga
 
-[View this project online](https://github.com/AlyciaMal17/CART253/FinalRedoProject/index.html)
+[View this project online](https://alyciamal17.github.io/CART253/FinalRedoProject/)
 
 ## Description
 
