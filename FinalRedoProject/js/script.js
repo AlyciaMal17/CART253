@@ -24,6 +24,10 @@ jungle = await loadImage("assets/images/ImageBackground.jpg");
 function draw() {
   image(jungle, 0, 0, width, height);
 
+  push();
+  translate(width / 2, 500);
+  scale(0.45);
+  translate(-320, -580);
 
 //Character Design - Monkey;
 //Create a brown oval for the body of the character
@@ -123,5 +127,5 @@ rect(190, 380, 260, 200);
 fill(80, 130, 220); 
 rect(220, 410, 200, 110);
 
-
+  pop();
 }
