@@ -6,18 +6,19 @@
 
 "use strict";
 
-/**
- * Creating the canvas and setting up the environment for the project.
-*/
-
 let jungle;
 let monkeyX = 320;
 let monkeyY = 500;
+let bananas = [];
+let nextBananaAt = 0;
+const minBananaDelay = 500;
+const maxBananaDelay = 1500;
 
 async function setup() {
 // Create a canvas to draw on
 createCanvas(640, 540);
 jungle = await loadImage("assets/images/ImageBackground.jpg");
+nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
 }
 
 /**
@@ -25,6 +26,22 @@ jungle = await loadImage("assets/images/ImageBackground.jpg");
  */
 function draw() {
   image(jungle, 0, 0, width, height);
+
+  if (millis() >= nextBananaAt) {
+    bananas.push({
+      x: random(30, width - 30),
+      y: -20,
+      speed: random(2, 4),
+      size: random(0.8, 1.2)
+    });
+    nextBananaAt = millis() + random(minBananaDelay, maxBananaDelay);
+  }
+
+  for (const banana of bananas) {
+    banana.y += banana.speed;
+    drawBanana(banana);
+  }
+  bananas = bananas.filter(banana => banana.y < height + 30);
 
   push();
   translate(monkeyX, monkeyY);
@@ -149,3 +166,26 @@ if (key === RIGHT_ARROW) {
 
 return false;
 }
+
+function drawBanana(banana) {
+  push();
+  translate(banana.x, banana.y);
+  scale(banana.size);
+  noFill();
+  strokeCap(ROUND);
+
+  stroke(250, 220, 50);
+  strokeWeight(14);
+  arc(0, 0, 50, 50, 0.3, PI - 0.3);
+
+  stroke(235, 190, 30);
+  strokeWeight(3);
+  arc(0, 0, 36, 36, 0.5, PI - 0.5);
+
+  stroke(90, 60, 20);
+  strokeWeight(5);
+  point(-23, 6);
+  line(23, 6, 26, 0);
+  pop();
+}
+
