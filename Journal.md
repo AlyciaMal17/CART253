@@ -162,6 +162,8 @@ For my final project, I decided to create **Monkey Steal Monkey Move**, an endle
 
 <p>Overall, I feel like I'm moving from just building the main idea to focusing on the smaller details that will make the game more enjoyable and polished. I still have a few things I want to improve, but I'm excited to see how everything comes together.</p>
 
+<P>The new redo project is sort of the same concept, way more simple but around the same theme because I still wanted to do something jungle inspired. This time the monkey is trying to eat the banana's falling from the sky and catch them in his backpack and try to avoid the jewelry. I used some of your controls from your past games again like the coin collector for the arrow controls</P>
+
 <p> Here is my video presentation of my game for class:
 https://canva.link/fx2zundjkeci206
 <video controls width="640">
