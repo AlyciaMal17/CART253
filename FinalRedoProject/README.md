@@ -6,7 +6,7 @@ Alycia Malonga
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+Feed the Monkey is a 90-second arcade game where you move a monkey between three lanes to catch falling bananas with his mouth. Bananas give you 10 points, but catching a ring or a necklace costs you 5. The items fall faster as time goes on, and your final score is shown when time runs out.
 
 ## Attribution
 
